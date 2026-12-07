@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpen, Trophy, GraduationCap, Award, ArrowUpRight } from "lucide-react";
+import { BookOpen, Trophy, GraduationCap, Award, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 export function Publications() {
@@ -175,6 +175,84 @@ export function Publications() {
             </div>
           </motion.div>
         </div>
+        {/* Verified Impact & Endorsements Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.4, delay: 0.12 }}
+          className="mt-8 rounded-2xl border border-slate-200/90 bg-white/80 p-5 backdrop-blur-md dark:border-[#262932] dark:bg-[#131519]/90"
+        >
+          <div className="mb-3.5 flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-[#10B981]">
+            <ShieldCheck className="h-4 w-4" />
+            <span>Verified Impact &amp; Endorsements</span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <a
+              href="#experience"
+              className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 transition-colors hover:border-amber-500/40 dark:border-[#262932] dark:bg-[#0C0D0F]"
+            >
+              <div className="font-mono text-[10px] font-semibold uppercase text-amber-700 dark:text-[#F59E0B]">
+                Industry Experience
+              </div>
+              <div className="mt-1 text-xs font-bold text-slate-900 dark:text-[#F3F4F6]">
+                Kelcalix Technologies
+              </div>
+              <div className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-[#9CA3AF]">
+                Backend Intern • 100% CI/CD Pass
+              </div>
+            </a>
+
+            <a
+              href="https://ieeexplore.ieee.org/document/11566349"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 transition-colors hover:border-amber-500/40 dark:border-[#262932] dark:bg-[#0C0D0F]"
+            >
+              <div className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase text-amber-700 dark:text-[#F59E0B]">
+                <span>IEEE Xplore</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </div>
+              <div className="mt-1 text-xs font-bold text-slate-900 dark:text-[#F3F4F6]">
+                Vakya Research Paper
+              </div>
+              <div className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-[#9CA3AF]">
+                Doc #11566349 • 2026
+              </div>
+            </a>
+
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-[#262932] dark:bg-[#0C0D0F]">
+              <div className="font-mono text-[10px] font-semibold uppercase text-emerald-700 dark:text-[#10B981]">
+                National Hackathon
+              </div>
+              <div className="mt-1 text-xs font-bold text-slate-900 dark:text-[#F3F4F6]">
+                Smart India Hackathon
+              </div>
+              <div className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-[#9CA3AF]">
+                Pre-Final Round Participant
+              </div>
+            </div>
+
+            <a
+              href="https://leetcode.com/u/dnyajushgabhane/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 transition-colors hover:border-emerald-500/40 dark:border-[#262932] dark:bg-[#0C0D0F]"
+            >
+              <div className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase text-emerald-700 dark:text-[#10B981]">
+                <span>LeetCode DSA</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </div>
+              <div className="mt-1 text-xs font-bold text-slate-900 dark:text-[#F3F4F6]">
+                200+ Problems Solved
+              </div>
+              <div className="mt-0.5 font-mono text-[11px] text-slate-600 dark:text-[#9CA3AF]">
+                @dnyajushgabhane
+              </div>
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

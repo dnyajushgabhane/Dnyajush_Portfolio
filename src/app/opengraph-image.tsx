@@ -73,12 +73,12 @@ export default function OpenGraphImage() {
             style={{
               fontSize: "20px",
               color: "#F59E0B",
-              letterSpacing: "0.08em",
+              letterSpacing: "0.06em",
               textTransform: "uppercase",
               fontWeight: 600,
             }}
           >
-            Backend &amp; Full-Stack Software Engineer • VIT Pune &apos;26
+            Backend &amp; Full-Stack Software Engineer • VIT Pune &apos;26 • IEEE Published Researcher
           </div>
           <div
             style={{

@@ -163,8 +163,18 @@ export function DynamicGridBackground() {
     };
 
     const tick = () => {
+      if (document.hidden) return;
       drawFrame();
       if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafId);
+      } else if (!prefersReducedMotion) {
+        cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(tick);
       }
     };
@@ -173,6 +183,7 @@ export function DynamicGridBackground() {
     tick();
 
     const onMouseMove = (e: MouseEvent) => {
+      if (document.hidden) return;
       pointerX = e.clientX;
       pointerY = e.clientY;
       if (prefersReducedMotion) {
@@ -199,6 +210,7 @@ export function DynamicGridBackground() {
     window.addEventListener("resize", resize);
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -206,6 +218,7 @@ export function DynamicGridBackground() {
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
 

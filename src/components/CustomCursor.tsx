@@ -59,16 +59,23 @@ export function CustomCursor() {
 
     const onMouseLeave = () => setVisible(false);
     const onMouseEnter = () => setVisible(true);
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        setVisible(false);
+      }
+    };
 
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     document.addEventListener("mouseleave", onMouseLeave);
     document.addEventListener("mouseenter", onMouseEnter);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       document.documentElement.classList.remove("custom-cursor-active");
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
       document.removeEventListener("mouseenter", onMouseEnter);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [rawX, rawY]);
 

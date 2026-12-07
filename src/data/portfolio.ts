@@ -30,11 +30,26 @@ export interface ExperienceItem {
   highlights: ExperienceHighlight[];
 }
 
+export interface ProjectTradeOff {
+  decision: string;
+  chosen: string;
+  alternative: string;
+  rationale: string;
+}
+
+export interface ProjectCodeSnippet {
+  label: string;
+  language: string;
+  code: string;
+}
+
 export interface ProjectRFC {
   bottleneck: string;
   architecture: string;
   securityAndPerf: string[];
   outcome: string[];
+  tradeOffs: ProjectTradeOff[];
+  codeSnippets: ProjectCodeSnippet[];
 }
 
 export interface ProjectItem {
@@ -213,6 +228,68 @@ export const PORTFOLIO_DATA = {
           "30% reduction in main-thread JS parse time",
           "Unified REST + Socket.IO transport on a single shared port",
         ],
+        tradeOffs: [
+          {
+            decision: "Hydration Strategy",
+            chosen: "IntersectionObserver Hydration",
+            alternative: "Eager Full-Page Hydration",
+            rationale:
+              "Deferring below-the-fold catalog chunks cut main-thread JS parsing by 30% and kept CLS at 0.00 on mobile.",
+          },
+          {
+            decision: "API & Socket Routing",
+            chosen: "Edge Proxy Rewrites + Shared Port",
+            alternative: "Cross-Origin Subdomain API",
+            rationale:
+              "Eliminates CORS preflight overhead and allows HttpOnly SameSite cookies across Next.js and Express.",
+          },
+        ],
+        codeSnippets: [
+          {
+            label: "Edge Proxy Rewrite",
+            language: "ts",
+            code: `// next.config.ts — unified same-origin routing
+async rewrites() {
+  return [
+    {
+      source: "/api/:path*",
+      destination: \`\${process.env.BACKEND_URL}/api/:path*\`,
+    },
+    {
+      source: "/socket.io/:path*",
+      destination: \`\${process.env.BACKEND_URL}/socket.io/:path*\`,
+    },
+  ];
+}`,
+          },
+          {
+            label: "Observer Hydration",
+            language: "tsx",
+            code: `// Deferred hydration hook for heavy catalog sections
+export function useInViewHydration(rootMargin = "160px") {
+  const ref = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [rootMargin]);
+
+  return { ref, ready };
+}`,
+          },
+        ],
       },
     },
     {
@@ -255,6 +332,63 @@ export const PORTFOLIO_DATA = {
           "100% zero-regression CI/CD build pass rate",
           "Live waiting room admission and role-gated media controls",
         ],
+        tradeOffs: [
+          {
+            decision: "Media Topology",
+            chosen: "LiveKit SFU (WebRTC)",
+            alternative: "P2P Mesh WebRTC",
+            rationale:
+              "P2P mesh saturates student uplink beyond 3–4 peers; SFU scales multi-peer rooms under <200ms latency.",
+          },
+          {
+            decision: "Session & Token Store",
+            chosen: "HttpOnly JWT + Redis",
+            alternative: "Stateless localStorage JWT",
+            rationale:
+              "Prevents XSS token exfiltration and enables instant room-kick/role revocation via Redis.",
+          },
+        ],
+        codeSnippets: [
+          {
+            label: "LiveKit Token & RBAC",
+            language: "ts",
+            code: `// Scoped SFU access token generation
+import { AccessToken } from "livekit-server-sdk";
+
+export async function issueRoomToken(user: {
+  id: string;
+  role: "instructor" | "student";
+  roomId: string;
+}) {
+  const token = new AccessToken(
+    process.env.LIVEKIT_API_KEY,
+    process.env.LIVEKIT_API_SECRET,
+    { identity: user.id, ttl: "2h" }
+  );
+  token.addGrant({
+    roomJoin: true,
+    room: user.roomId,
+    canPublish: user.role === "instructor",
+    canPublishData: true,
+  });
+  return token.toJwt();
+}`,
+          },
+          {
+            label: "Redis Room State",
+            language: "ts",
+            code: `// Ephemeral waiting-room state in Redis
+export async function admitParticipant(roomId: string, userId: string) {
+  const lobbyKey = \`room:\${roomId}:lobby\`;
+  const activeKey = \`room:\${roomId}:active\`;
+  await redis.multi()
+    .srem(lobbyKey, userId)
+    .sadd(activeKey, userId)
+    .expire(activeKey, 60 * 60 * 4)
+    .exec();
+}`,
+          },
+        ],
       },
     },
     {
@@ -296,6 +430,50 @@ export const PORTFOLIO_DATA = {
           "Fast indexed catalog search and filtering",
           "Mobile-first storefront and seller dashboard",
         ],
+        tradeOffs: [
+          {
+            decision: "Catalog Querying",
+            chosen: "MongoDB Compound Indexes",
+            alternative: "In-Memory Application Filtering",
+            rationale:
+              "Pushing category, price, and artisan filters into compound B-tree indexes keeps queries under 50ms.",
+          },
+          {
+            decision: "Authorization Boundary",
+            chosen: "Express RBAC Middleware",
+            alternative: "Client-Only Route Guards",
+            rationale:
+              "Enforces Artisan vs. Buyer mutation boundaries at the API layer regardless of client state.",
+          },
+        ],
+        codeSnippets: [
+          {
+            label: "RBAC Middleware",
+            language: "ts",
+            code: `// Role-scoped Express middleware
+export function requireRole(...allowed: Array<"artisan" | "buyer">) {
+  return (req: AuthRequest, res: Response, next: NextFunction) => {
+    if (!req.user || !allowed.includes(req.user.role)) {
+      return res.status(403).json({ error: "Insufficient role permissions" });
+    }
+    return next();
+  };
+}`,
+          },
+          {
+            label: "Indexed Catalog Query",
+            language: "ts",
+            code: `// Compound-indexed product discovery query
+const products = await Product.find({
+  category: req.query.category,
+  inStock: true,
+})
+  .select("title price artisanId mediaUrl")
+  .sort({ createdAt: -1 })
+  .limit(24)
+  .lean();`,
+          },
+        ],
       },
     },
     {
@@ -332,6 +510,34 @@ export const PORTFOLIO_DATA = {
           "99.27% classification accuracy in 15 epochs",
           "1,90,000+ image frames processed",
           "<500ms/frame inference latency",
+        ],
+        tradeOffs: [
+          {
+            decision: "Backbone Architecture",
+            chosen: "Vision Transformer (16×16 Patches)",
+            alternative: "Standard ResNet/CNN",
+            rationale:
+              "Self-attention across facial patches captures global blending artifacts missed by local CNN kernels.",
+          },
+          {
+            decision: "Stream Inference",
+            chosen: "Vectorized Frame Batching",
+            alternative: "Unbatched Per-Frame Calls",
+            rationale:
+              "Pre-allocating tensor batches cuts preprocessing overhead and keeps per-frame inference under 500ms.",
+          },
+        ],
+        codeSnippets: [
+          {
+            label: "ViT Frame Inference",
+            language: "py",
+            code: `# Batched Vision Transformer frame inference
+def predict_frame_batch(model, frames: np.ndarray) -> np.ndarray:
+    # frames: (B, 224, 224, 3) normalized to [0, 1]
+    logits = model.predict(frames, batch_size=16, verbose=0)
+    probs = tf.nn.softmax(logits, axis=-1).numpy()
+    return probs[:, 1]  # P(manipulated)`,
+          },
         ],
       },
     },
