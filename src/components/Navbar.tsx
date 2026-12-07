@@ -10,6 +10,7 @@ import {
 import { Menu, X, Sun, Moon, FileText, Command } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { CommandPalette } from "./CommandPalette";
+import { BrandLogo } from "./BrandLogo";
 
 export function Navbar() {
   const { profile, navLinks } = PORTFOLIO_DATA;
@@ -122,10 +123,10 @@ export function Navbar() {
               <a
                 href="#about"
                 onClick={() => setActiveSection("#about")}
-                className="group inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-zinc-200 bg-zinc-100/80 px-2.5 py-1.5 font-mono text-xs font-semibold tracking-tight text-zinc-900 transition-colors hover:border-amber-500/50 dark:border-[#262932] dark:bg-[#131519] dark:text-[#F3F4F6] dark:hover:border-[#F59E0B]/50"
+                aria-label="Dnyajush Gabhane Home"
+                className="group inline-flex items-center whitespace-nowrap rounded-xl py-0.5 pr-1 transition-opacity hover:opacity-90"
               >
-                <span className="text-amber-600 dark:text-[#F59E0B]">&gt;_</span>
-                <span>{profile.initials}</span>
+                <BrandLogo />
               </a>
 
               {/* Live Telemetry Status Pill with Hover Popover */}
