@@ -41,9 +41,9 @@ export function Publications() {
                 key={pub.title}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.35, delay: index * 0.06 }}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-zinc-300 dark:border-[#262932] dark:bg-[#131519] dark:hover:border-amber-500/40"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white/80 p-5 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-slate-300 dark:border-[#262932] dark:bg-[#131519]/90 dark:hover:border-amber-500/40"
               >
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-500/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                 <div>
@@ -82,9 +82,9 @@ export function Publications() {
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.4 }}
-            className="flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 lg:col-span-5 dark:border-[#262932] dark:bg-[#131519]"
+            className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white/80 p-6 backdrop-blur-md lg:col-span-5 dark:border-[#262932] dark:bg-[#131519]/90"
           >
             <div>
               <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-[#9CA3AF]">
@@ -130,9 +130,9 @@ export function Publications() {
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.4, delay: 0.08 }}
-            className="rounded-2xl border border-zinc-200 bg-white p-6 lg:col-span-7 dark:border-[#262932] dark:bg-[#131519]"
+            className="rounded-2xl border border-slate-200/90 bg-white/80 p-6 backdrop-blur-md lg:col-span-7 dark:border-[#262932] dark:bg-[#131519]/90"
           >
             <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-[#9CA3AF]">
               <GraduationCap className="h-4 w-4 text-amber-600 dark:text-[#F59E0B]" />

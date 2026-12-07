@@ -97,9 +97,9 @@ export function Projects() {
                 layout
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.35, delay: index * 0.05 }}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-zinc-300 dark:border-[#262932] dark:bg-[#131519] dark:hover:border-amber-500/40 ${spanClass}`}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white/80 p-6 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-slate-300 dark:border-[#262932] dark:bg-[#131519]/90 dark:hover:border-amber-500/40 ${spanClass}`}
               >
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-500/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                 <div className="space-y-4">
@@ -124,8 +124,9 @@ export function Projects() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          data-cursor="Live App ↗"
                           aria-label={`Open ${project.title} live site`}
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 text-zinc-600 transition-colors hover:border-amber-500/50 hover:text-amber-600 dark:border-[#262932] dark:text-[#9CA3AF] dark:hover:border-[#F59E0B]/50 dark:hover:text-[#F59E0B]"
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/90 text-slate-600 transition-colors hover:border-amber-500/50 hover:text-amber-700 dark:border-[#262932] dark:text-[#9CA3AF] dark:hover:border-[#F59E0B]/50 dark:hover:text-[#F59E0B]"
                         >
                           <ExternalLink className="h-4 w-4" />
                         </a>
@@ -176,8 +177,9 @@ export function Projects() {
                   <div className="mt-4 flex items-center justify-between gap-3">
                     <button
                       type="button"
+                      data-cursor="Inspect RFC ↗"
                       onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2 font-mono text-xs font-semibold text-zinc-800 transition-colors hover:border-amber-500/40 hover:bg-amber-500/10 hover:text-amber-700 dark:border-[#262932] dark:bg-[#1A1D23] dark:text-[#F3F4F6] dark:hover:border-[#F59E0B]/40 dark:hover:text-[#F59E0B]"
+                      className="inline-flex items-center gap-2 rounded-lg border border-slate-200/90 bg-slate-50 px-3.5 py-2 font-mono text-xs font-semibold text-slate-800 transition-colors hover:border-amber-500/40 hover:bg-amber-500/10 hover:text-amber-800 dark:border-[#262932] dark:bg-[#1A1D23] dark:text-[#F3F4F6] dark:hover:border-[#F59E0B]/40 dark:hover:text-[#F59E0B]"
                     >
                       <FileCode2 className="h-3.5 w-3.5" />
                       <span>Read Engineering RFC</span>
@@ -200,7 +202,8 @@ export function Projects() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-xs font-medium text-zinc-600 transition-colors hover:text-amber-600 dark:text-[#9CA3AF] dark:hover:text-[#F59E0B]"
+                          data-cursor="Live App ↗"
+                          className="inline-flex items-center gap-1 font-mono text-xs font-medium text-slate-600 transition-colors hover:text-amber-700 dark:text-[#9CA3AF] dark:hover:text-[#F59E0B]"
                         >
                           <span>Live</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />

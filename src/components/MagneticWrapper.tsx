@@ -3,31 +3,31 @@
 import { useRef, type ReactNode } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
-interface MagneticButtonProps {
+interface MagneticWrapperProps {
   children: ReactNode;
   className?: string;
-  strength?: number;
+  maxOffset?: number;
 }
 
-export function MagneticButton({
+export function MagneticWrapper({
   children,
   className = "",
-  strength = 0.24,
-}: MagneticButtonProps) {
+  maxOffset = 6,
+}: MagneticWrapperProps) {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const springX = useSpring(x, { stiffness: 380, damping: 28 });
-  const springY = useSpring(y, { stiffness: 380, damping: 28 });
+  const springX = useSpring(x, { stiffness: 420, damping: 28, mass: 0.4 });
+  const springY = useSpring(y, { stiffness: 420, damping: 28, mass: 0.4 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    const offsetX = (e.clientX - (rect.left + rect.width / 2)) * strength;
-    const offsetY = (e.clientY - (rect.top + rect.height / 2)) * strength;
-    x.set(offsetX);
-    y.set(offsetY);
+    const relX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    const relY = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+    x.set(Math.max(-1, Math.min(1, relX)) * maxOffset);
+    y.set(Math.max(-1, Math.min(1, relY)) * maxOffset);
   };
 
   const handleMouseLeave = () => {

@@ -5,7 +5,7 @@ export function Footer() {
   const { navLinks } = PORTFOLIO_DATA;
 
   return (
-    <footer className="border-t border-zinc-200/80 bg-[#F8F7F4] py-8 dark:border-[#262932] dark:bg-[#0C0D0F]">
+    <footer className="border-t border-slate-200/80 bg-[#F8FAFC]/80 py-8 backdrop-blur-md dark:border-[#262932] dark:bg-[#090A0D]/80">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
         <div className="text-center font-mono text-xs text-zinc-500 sm:text-left dark:text-[#9CA3AF]">
           Designed &amp; engineered by Dnyajush Gabhane • Built with Next.js, TypeScript, Framer Motion &amp; Nodemailer SMTP • Pune, IN

@@ -11,6 +11,7 @@ import { Menu, X, Sun, Moon, FileText, Command } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { CommandPalette } from "./CommandPalette";
 import { BrandLogo } from "./BrandLogo";
+import { MagneticWrapper } from "./MagneticWrapper";
 
 export function Navbar() {
   const { profile, navLinks } = PORTFOLIO_DATA;
@@ -71,12 +72,26 @@ export function Navbar() {
           el?.scrollIntoView({ behavior: "smooth" });
           setActiveSection(matched.href);
         }
+        return;
+      }
+
+      if (e.key.toLowerCase() === "t") {
+        toggleTheme();
+        return;
+      }
+
+      if (e.key.toLowerCase() === "r") {
+        window.open(
+          PORTFOLIO_DATA.profile.resumeUrl,
+          "_blank",
+          "noopener,noreferrer"
+        );
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [toggleTheme]);
 
   // IntersectionObserver scroll-spy for active section pill
   useEffect(() => {
@@ -113,7 +128,7 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 w-full px-3 pt-4 sm:px-6">
         <div
-          className={`relative mx-auto max-w-6xl rounded-2xl border border-zinc-200/80 bg-white/85 backdrop-blur-xl transition-all duration-300 dark:border-[#262932] dark:bg-[#0C0D0F]/85 shadow-[0_8px_32px_rgba(0,0,0,0.06)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)] ${
+          className={`relative mx-auto max-w-6xl rounded-2xl border border-slate-200/90 bg-white/80 backdrop-blur-xl transition-all duration-300 dark:border-[#262932] dark:bg-[#090A0D]/80 shadow-[0_8px_32px_rgba(15,23,42,0.06)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)] ${
             scrolled ? "px-3.5 py-2.5 sm:px-5" : "px-4 py-3.5 sm:px-6"
           }`}
         >
@@ -212,25 +227,29 @@ export function Navbar() {
                 <span>K</span>
               </button>
 
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label="Toggle color theme"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-100/70 text-zinc-700 transition-transform hover:scale-105 active:scale-95 dark:border-[#262932] dark:bg-[#131519] dark:text-[#9CA3AF] dark:hover:border-amber-500/40 dark:hover:text-[#F3F4F6]"
-              >
-                <Sun className="hidden h-3.5 w-3.5 dark:block" />
-                <Moon className="block h-3.5 w-3.5 dark:hidden" />
-              </button>
+              <MagneticWrapper>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label="Toggle color theme"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200/90 bg-white/80 text-slate-700 transition-transform hover:scale-105 active:scale-95 dark:border-[#262932] dark:bg-[#131519] dark:text-[#9CA3AF] dark:hover:border-amber-500/40 dark:hover:text-[#F3F4F6]"
+                >
+                  <Sun className="hidden h-3.5 w-3.5 dark:block" />
+                  <Moon className="block h-3.5 w-3.5 dark:hidden" />
+                </button>
+              </MagneticWrapper>
 
-              <a
-                href={profile.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-500/40 bg-zinc-950 px-3 text-xs font-semibold text-white transition-all hover:border-[#F59E0B] hover:shadow-[0_0_18px_rgba(245,158,11,0.28)] dark:bg-[#1A1D23] dark:text-[#F3F4F6]"
-              >
-                <FileText className="h-3.5 w-3.5 text-[#F59E0B]" />
-                <span>Resume</span>
-              </a>
+              <MagneticWrapper>
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-500/40 bg-slate-900 px-3 text-xs font-semibold text-white transition-all hover:border-[#F59E0B] hover:shadow-[0_0_18px_rgba(245,158,11,0.28)] dark:bg-[#1A1D23] dark:text-[#F3F4F6]"
+                >
+                  <FileText className="h-3.5 w-3.5 text-[#F59E0B]" />
+                  <span>Resume</span>
+                </a>
+              </MagneticWrapper>
 
               {/* Mobile Hamburger */}
               <button

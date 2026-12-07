@@ -146,7 +146,7 @@ export function Contact() {
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.4 }}
             className="space-y-3 lg:col-span-5"
           >
@@ -269,9 +269,9 @@ export function Contact() {
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.4, delay: 0.08 }}
-            className="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-7 lg:col-span-7 dark:border-[#262932] dark:bg-[#131519]"
+            className="rounded-2xl border border-slate-200/90 bg-white/80 p-6 backdrop-blur-md sm:p-7 lg:col-span-7 dark:border-[#262932] dark:bg-[#131519]/90"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               {/* Honeypot field for spam bots */}

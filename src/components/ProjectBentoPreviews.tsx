@@ -226,16 +226,20 @@ export function DeepFakePreview() {
 }
 
 export function ProjectBentoPreview({ projectId }: { projectId: string }) {
-  switch (projectId) {
-    case "mundle-paints":
-      return <MundlePaintsPreview />;
-    case "raagvidya":
-      return <RaagVidyaPreview />;
-    case "craftconnect":
-      return <CraftConnectPreview />;
-    case "deepfake-detection":
-      return <DeepFakePreview />;
-    default:
-      return null;
-  }
+  const renderPreview = () => {
+    switch (projectId) {
+      case "mundle-paints":
+        return <MundlePaintsPreview />;
+      case "raagvidya":
+        return <RaagVidyaPreview />;
+      case "craftconnect":
+        return <CraftConnectPreview />;
+      case "deepfake-detection":
+        return <DeepFakePreview />;
+      default:
+        return null;
+    }
+  };
+
+  return <div data-cursor="sandbox">{renderPreview()}</div>;
 }

@@ -5,6 +5,8 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { MotionProvider } from "@/components/MotionProvider";
+import { DynamicGridBackground } from "@/components/DynamicGridBackground";
+import { CustomCursor } from "@/components/CustomCursor";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -117,13 +119,17 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="relative min-h-screen bg-[#F8F7F4] text-[#111318] antialiased transition-colors duration-200 dark:bg-[#0C0D0F] dark:text-[#F3F4F6]">
+      <body className="relative min-h-screen bg-[#F8FAFC] text-slate-900 antialiased transition-colors duration-200 dark:bg-[#090A0D] dark:text-[#F3F4F6]">
+        <DynamicGridBackground />
+        <CustomCursor />
         {/* Tactile film-grain overlay */}
         <div
           aria-hidden="true"
           className="bg-film-grain pointer-events-none fixed inset-0 z-50"
         />
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <div className="relative z-10">{children}</div>
+        </MotionProvider>
       </body>
     </html>
   );

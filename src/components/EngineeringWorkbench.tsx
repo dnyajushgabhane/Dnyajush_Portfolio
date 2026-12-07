@@ -111,7 +111,10 @@ export function EngineeringWorkbench() {
   ).toFixed(1);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-[#262932] dark:bg-[#131519]">
+    <div
+      data-cursor="sandbox"
+      className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white/85 shadow-sm backdrop-blur-md dark:border-[#262932] dark:bg-[#131519]/95"
+    >
       {/* Workbench Header */}
       <div className="flex items-center justify-between border-b border-zinc-200 bg-zinc-50/70 px-4 py-2.5 dark:border-[#262932] dark:bg-[#1A1D23]">
         <div className="flex items-center gap-2 font-mono text-[11px] font-medium text-zinc-600 dark:text-[#9CA3AF]">
