@@ -181,7 +181,7 @@ export const PORTFOLIO_DATA = {
       subtitle: "Client Production • mundlepaints.in",
       category: "Full-Stack & Client",
       timeline: "May 2026 – Aug 2026",
-      liveUrl: "https://mundlepaints.in",
+      liveUrl: "https://www.mundlepaints.in/",
       bentoSpan: "wide",
       tags: [
         "TypeScript",
@@ -346,6 +346,7 @@ export const PORTFOLIO_DATA = {
       badge: "IEEE Xplore • 2026",
       description:
         "Automated research synthesis and intelligent conference matching framework.",
+      url: "https://ieeexplore.ieee.org/document/11566349",
     },
     {
       title: "DeepFake Detection using DL",
@@ -371,6 +372,7 @@ export const PORTFOLIO_DATA = {
       metric: "200+ Problems",
       description:
         "Consistent problem-solving across trees, graphs, dynamic programming, and sliding-window patterns.",
+      url: "https://leetcode.com/u/dnyajushgabhane/",
     },
     {
       title: "Smart India Hackathon (SIH)",

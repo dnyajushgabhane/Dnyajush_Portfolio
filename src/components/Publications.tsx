@@ -109,6 +109,17 @@ export function Publications() {
                     <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-[#9CA3AF]">
                       {ach.description}
                     </p>
+                    {ach.url && (
+                      <a
+                        href={ach.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2.5 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-amber-600 hover:underline dark:text-[#F59E0B]"
+                      >
+                        <span>View Profile</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    )}
                   </div>
                 ))}
               </div>
