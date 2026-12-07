@@ -4,6 +4,7 @@ import {
   Plus_Jakarta_Sans,
   JetBrains_Mono,
 } from "next/font/google";
+import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -28,7 +29,12 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600", "700"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://dnyajush-portfolio.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Dnyajush Gabhane — Backend & Full-Stack Software Engineer",
   description:
     "I build backend APIs that stay fast under load, real-time WebRTC rooms that don't drop frames, and frontends with zero layout shift. VIT Pune '26.",
@@ -77,6 +83,22 @@ const themeInitScript = `
 })();
 `;
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Dnyajush Gabhane",
+  url: siteUrl,
+  jobTitle: "Backend & Full-Stack Software Engineer",
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Vishwakarma Institute of Technology, Pune",
+  },
+  sameAs: [
+    "https://github.com/dnyajushgabhane",
+    "https://www.linkedin.com/in/dnyajush-gabhane-653632290/",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -90,6 +112,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
       <body className="relative min-h-screen bg-[#F8F7F4] text-[#111318] antialiased transition-colors duration-200 dark:bg-[#0C0D0F] dark:text-[#F3F4F6]">
         {/* Tactile film-grain overlay */}
@@ -97,7 +123,7 @@ export default function RootLayout({
           aria-hidden="true"
           className="bg-film-grain pointer-events-none fixed inset-0 z-50"
         />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

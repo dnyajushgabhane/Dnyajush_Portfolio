@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, FileCode2, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { GithubIcon } from "./BrandIcons";
 import {
   PORTFOLIO_DATA,
   type ProjectCategory,
@@ -182,17 +183,30 @@ export function Projects() {
                       <span>Read Engineering RFC</span>
                     </button>
 
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-xs font-medium text-zinc-600 transition-colors hover:text-amber-600 dark:text-[#9CA3AF] dark:hover:text-[#F59E0B]"
-                      >
-                        <span>Live</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    )}
+                    <div className="flex items-center gap-3">
+                      {project.repoUrl && (
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-xs font-medium text-zinc-600 transition-colors hover:text-amber-600 dark:text-[#9CA3AF] dark:hover:text-[#F59E0B]"
+                        >
+                          <GithubIcon className="h-3.5 w-3.5" />
+                          <span>Code</span>
+                        </a>
+                      )}
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-xs font-medium text-zinc-600 transition-colors hover:text-amber-600 dark:text-[#9CA3AF] dark:hover:text-[#F59E0B]"
+                        >
+                          <span>Live</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </motion.article>

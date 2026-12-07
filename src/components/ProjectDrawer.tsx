@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink, CheckCircle2 } from "lucide-react";
+import { GithubIcon } from "./BrandIcons";
 import type { ProjectItem } from "@/data/portfolio";
 
 interface ProjectDrawerProps {
@@ -157,6 +158,17 @@ export function ProjectDrawer({ project, onClose }: ProjectDrawerProps) {
                 Press <kbd className="rounded border border-zinc-300 px-1 dark:border-[#262932]">Esc</kbd> to close
               </span>
               <div className="flex items-center gap-2.5">
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 px-3.5 py-2 text-xs font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-[#262932] dark:text-[#F3F4F6] dark:hover:bg-[#1A1D23]"
+                  >
+                    <GithubIcon className="h-3.5 w-3.5" />
+                    <span>Source</span>
+                  </a>
+                )}
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}

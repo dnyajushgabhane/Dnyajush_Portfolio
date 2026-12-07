@@ -58,12 +58,14 @@ export interface PublicationItem {
   year: string;
   badge: string;
   description: string;
+  url?: string;
 }
 
 export interface AchievementItem {
   title: string;
   metric: string;
   description: string;
+  url?: string;
 }
 
 export interface EducationItem {
@@ -261,7 +263,8 @@ export const PORTFOLIO_DATA = {
       subtitle: "Artisan Marketplace & RBAC Storefront",
       category: "Full-Stack & Client",
       timeline: "2026",
-      // TODO: Add CraftConnect liveUrl or repoUrl when ready
+      liveUrl:
+        "https://craft-connect-main.vercel.app?_vercel_share=d7J0HiKNI4p88bFIfVjQZZPABkkRJ6iO",
       bentoSpan: "narrow",
       tags: [
         "React",
@@ -332,7 +335,7 @@ export const PORTFOLIO_DATA = {
         ],
       },
     },
-  ] satisfies ProjectItem[],
+  ] as ProjectItem[],
 
   publications: [
     {
@@ -360,7 +363,7 @@ export const PORTFOLIO_DATA = {
       description:
         "Sensor-assisted IoT mobility system designed for enhanced accessibility and safety.",
     },
-  ] satisfies PublicationItem[],
+  ] as PublicationItem[],
 
   achievements: [
     {
@@ -375,7 +378,7 @@ export const PORTFOLIO_DATA = {
       description:
         "Selected as a Pre-final Round Participant in India's premier national-level engineering hackathon.",
     },
-  ] satisfies AchievementItem[],
+  ] as AchievementItem[],
 
   education: {
     institution: "Vishwakarma Institute of Technology (VIT Pune)",

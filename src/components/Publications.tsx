@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpen, Trophy, GraduationCap, Award } from "lucide-react";
+import { BookOpen, Trophy, GraduationCap, Award, ArrowUpRight } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 export function Publications() {
@@ -57,8 +57,19 @@ export function Publications() {
                     {pub.description}
                   </p>
                 </div>
-                <div className="mt-4 border-t border-zinc-100 pt-3 font-mono text-[11px] text-zinc-500 dark:border-[#262932] dark:text-[#9CA3AF]">
-                  {pub.venue}
+                <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-3 font-mono text-[11px] text-zinc-500 dark:border-[#262932] dark:text-[#9CA3AF]">
+                  <span>{pub.venue}</span>
+                  {pub.url && (
+                    <a
+                      href={pub.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-amber-600 hover:underline dark:text-[#F59E0B]"
+                    >
+                      <span>Paper</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
               </motion.div>
             ))}
