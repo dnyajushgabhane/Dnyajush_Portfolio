@@ -108,7 +108,7 @@ export const PORTFOLIO_DATA = {
       "I build backend APIs that stay fast under load, real-time WebRTC rooms that don't drop frames, and frontends with zero layout shift.",
     availability: "Available for SDE-1 / Backend / Full-Stack Roles",
     resumeUrl:
-      "https://github.com/dnyajushgabhane/Resume/blob/main/DnyajushGabhane_01-12-2026.pdf",
+      "https://github.com/dnyajushgabhane/Resume/blob/main/DnyajushGabhane_12-26.pdf",
     email: "dnyajushgabhane@gmail.com",
     phone: "+91-7083148725",
     location: "Pune / Nagpur, Maharashtra, India",
