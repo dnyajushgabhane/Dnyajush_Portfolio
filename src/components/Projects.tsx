@@ -32,7 +32,7 @@ export function Projects() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-[#F59E0B]">
-              Selected Systems
+              02 / Selected Systems
             </span>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-[#F3F4F6]">
               Projects &amp;{" "}
@@ -98,8 +98,9 @@ export function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.35, delay: index * 0.05 }}
-                className={`flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 transition-colors hover:border-zinc-300 dark:border-[#262932] dark:bg-[#131519] dark:hover:border-amber-500/35 ${spanClass}`}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-zinc-300 dark:border-[#262932] dark:bg-[#131519] dark:hover:border-amber-500/40 ${spanClass}`}
               >
+                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-500/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                 <div className="space-y-4">
                   {/* Top Meta Row */}
                   <div className="flex flex-wrap items-center justify-between gap-2">

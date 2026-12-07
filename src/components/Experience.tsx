@@ -15,7 +15,7 @@ export function Experience() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
           <span className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-600 dark:text-[#F59E0B]">
-            Experience
+            01 / Experience
           </span>
           <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-[#F3F4F6]">
             Where I&apos;ve{" "}
@@ -43,7 +43,8 @@ export function Experience() {
                 <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
               </div>
 
-              <div className="rounded-2xl border border-zinc-200 bg-white p-6 transition-colors hover:border-zinc-300 sm:p-7 dark:border-[#262932] dark:bg-[#131519] dark:hover:border-amber-500/30">
+              <div className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-6 transition-all hover:border-zinc-300 sm:p-7 dark:border-[#262932] dark:bg-[#131519] dark:hover:border-amber-500/35">
+                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-500/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                 <div className="flex flex-col justify-between gap-4 border-b border-zinc-100 pb-5 sm:flex-row sm:items-start dark:border-[#262932]">
                   <div>
                     <div className="flex items-center gap-2 font-mono text-xs text-amber-600 dark:text-[#F59E0B]">
